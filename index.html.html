@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Faiza Nadeem — Content Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --ivory: #F2EDE4;
+    --ink: #1A1714;
+    --charcoal: #2E2A25;
+    --warm-gray: #8C8278;
+    --gold: #B8933A;
+    --gold-light: #D4AE60;
+    --gold-pale: #F5EDD6;
+    --rust: #8B4E2C;
+    --muted: #C4BAB0;
+    --border: rgba(26,23,20,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    letter-spacing: 0.04em; color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--warm-gray); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: var(--cream);
+    z-index: 0;
+  }
+  .hero-deco {
+    position: absolute;
+    right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 550px; height: 550px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,147,58,0.18);
+    z-index: 0;
+  }
+  .hero-deco::before {
+    content: '';
+    position: absolute; inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,147,58,0.12);
+  }
+  .hero-deco::after {
+    content: '';
+    position: absolute; inset: 90px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,147,58,0.08);
+  }
+  .hero-tag {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-weight: 300; line-height: 0.9;
+    color: var(--ink); position: relative; z-index: 1;
+    margin-bottom: 2rem;
+  }
+  .hero-name em {
+    font-style: italic; color: var(--gold);
+    display: block;
+  }
+  .hero-bottom {
+    display: flex; align-items: flex-end;
+    justify-content: space-between;
+    position: relative; z-index: 1;
+  }
+  .hero-desc {
+    max-width: 400px;
+    font-size: 0.95rem; line-height: 1.8;
+    color: var(--warm-gray); font-weight: 300;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    text-align: right;
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--ink);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--warm-gray);
+    margin-top: 0.3rem;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--muted);
+    z-index: 1; animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: '↓'; font-size: 0.9rem;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(5px); }
+  }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before {
+    content: ''; width: 28px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 300; line-height: 1.15; color: var(--ink);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ABOUT */
+  .about { background: var(--ivory); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: start;
+    margin-top: 3.5rem;
+  }
+  .about-portrait {
+    position: relative;
+  }
+  .portrait-frame {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--gold-pale) 0%, var(--ivory) 100%);
+    border: 1px solid rgba(184,147,58,0.25);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .portrait-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; font-weight: 300;
+    color: rgba(184,147,58,0.35);
+    letter-spacing: -0.02em;
+  }
+  .portrait-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    width: 120px; height: 120px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .badge-num { font-size: 2rem; font-weight: 600; line-height: 1; }
+  .badge-label { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .about-content { padding-top: 1rem; }
+  .about-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem; font-weight: 300; line-height: 1.6;
+    color: var(--charcoal); margin-bottom: 1.8rem;
+    font-style: italic;
+  }
+  .about-text {
+    font-size: 0.92rem; line-height: 1.9;
+    color: var(--warm-gray); margin-bottom: 2rem;
+  }
+  .expertise-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .expertise-list li {
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    color: var(--charcoal); display: flex; align-items: center; gap: 0.8rem;
+  }
+  .expertise-list li::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--gold); flex-shrink: 0;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; margin-top: 3.5rem;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--cream);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--gold-pale); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: rgba(184,147,58,0.25);
+    margin-bottom: 1.2rem; line-height: 1;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.8rem;
+  }
+  .service-desc {
+    font-size: 0.83rem; line-height: 1.8;
+    color: var(--warm-gray);
+  }
+
+  /* PORTFOLIO */
+  .portfolio { background: var(--ivory); }
+  .works-grid {
+    margin-top: 3.5rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .work-item {
+    background: var(--ivory);
+    padding: 2.5rem 2.8rem;
+    transition: background 0.3s;
+  }
+  .work-item:hover { background: var(--gold-pale); }
+  .work-item.featured {
+    grid-column: 1 / -1;
+    padding: 3.5rem;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 3rem;
+  }
+  .work-tag {
+    display: inline-block;
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(184,147,58,0.4);
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  .work-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600;
+    color: var(--ink); line-height: 1.3;
+    margin-bottom: 0.8rem;
+  }
+  .work-item.featured .work-title { font-size: 2.2rem; }
+  .work-desc {
+    font-size: 0.83rem; line-height: 1.75;
+    color: var(--warm-gray); max-width: 340px;
+  }
+  .work-meta {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    color: var(--muted); text-transform: uppercase;
+    margin-top: 1.2rem;
+  }
+  .portfolio-header-row {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .btn-drive {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    padding: 0.75rem 1.6rem;
+    border: 1px solid rgba(184,147,58,0.5);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.25s; white-space: nowrap;
+  }
+  .btn-drive:hover {
+    background: var(--gold); color: #fff;
+    border-color: var(--gold);
+  }
+  .btn-drive svg {
+    flex-shrink: 0;
+  }
+  .work-impact {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 2rem 3rem;
+    border: 1px solid rgba(184,147,58,0.25);
+  }
+  .impact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .impact-label {
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    color: var(--warm-gray); text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  /* SKILLS */
+  .skills-layout {
+    margin-top: 3.5rem;
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 5rem; align-items: start;
+  }
+  .skill-track { margin-bottom: 1.8rem; }
+  .skill-header {
+    display: flex; justify-content: space-between;
+    margin-bottom: 0.6rem;
+  }
+  .skill-name { font-size: 0.83rem; color: var(--charcoal); }
+  .skill-pct { font-size: 0.78rem; color: var(--warm-gray); font-style: italic; }
+  .skill-bar {
+    height: 2px; background: rgba(26,23,20,0.1);
+    position: relative;
+  }
+  .skill-fill {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    background: var(--gold); transition: width 1.2s ease;
+  }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .tool-pill {
+    font-size: 0.78rem; color: var(--charcoal);
+    letter-spacing: 0.06em;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .tool-pill:hover {
+    border-color: rgba(184,147,58,0.45);
+    background: var(--gold-pale);
+    color: var(--rust);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--charcoal); color: #fff; }
+  .testimonials .section-label { color: var(--gold-light); }
+  .testimonials .section-label::before { background: var(--gold-light); }
+  .testimonials .section-title { color: #FAF7F2; }
+  .testimonials .section-title em { color: var(--gold-light); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 3.5rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .testi-card {
+    background: var(--charcoal);
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+  .testi-card:hover { background: #3A3530; }
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+  .testi-text {
+    font-size: 0.88rem; line-height: 1.85;
+    color: rgba(250,247,242,0.7); margin-bottom: 1.8rem;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(184,147,58,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--gold-light);
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.82rem; color: rgba(250,247,242,0.9); font-weight: 500; }
+  .testi-role { font-size: 0.72rem; color: rgba(250,247,242,0.4); margin-top: 0.15rem; }
+
+  /* CONTACT */
+  .contact-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: start; margin-top: 3.5rem;
+  }
+  .contact-info { padding-top: 0.5rem; }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic;
+    color: var(--charcoal); line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .contact-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 0.45rem;
+  }
+  .contact-label {
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .contact-value { font-size: 0.88rem; color: var(--charcoal); }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--warm-gray);
+  }
+  .form-input, .form-textarea {
+    background: transparent;
+    border: 0; border-bottom: 1px solid var(--border);
+    padding: 0.7rem 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-textarea { resize: none; min-height: 100px; }
+  .btn-send {
+    margin-top: 0.5rem; padding: 1rem 2.5rem;
+    background: var(--ink); color: #FAF7F2;
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.14em;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .btn-send:hover { background: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); padding: 2.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: rgba(250,247,242,0.6);
+  }
+  .footer-copy {
+    font-size: 0.72rem; color: rgba(250,247,242,0.3);
+    letter-spacing: 0.1em;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(250,247,242,0.4);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+    margin: 3rem 0;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .about-grid, .works-grid, .contact-layout,
+    .skills-layout, .testi-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .work-item.featured { flex-direction: column; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Faiza Nadeem</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-tag">Content Writer & Strategist</div>
+  <h1 class="hero-name">
+    Faiza<br><em>Nadeem</em>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Crafting words that captivate, convert, and connect. From in-depth long-form articles to razor-sharp ad copy — content built with strategy at its core.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">4+</div>
+        <div class="hero-stat-label">Years of Experience</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">200+</div>
+        <div class="hero-stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Words are my<br><em>craft, not just a job</em></h2>
+  <div class="about-grid fade-up">
+    <div class="about-portrait">
+      <div class="portrait-frame">
+        <div class="portrait-initials">FN</div>
+      </div>
+      <div class="portrait-badge">
+        <span class="badge-num">4+</span>
+        <span class="badge-label">Yrs Exp</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <p class="about-intro">"I turn complex ideas into stories that people actually want to read — and share."</p>
+      <p class="about-text">
+        I'm Faiza Nadeem, an experienced content writer and strategist with over 4 years of expertise across digital media, brand communications, and editorial publishing. My work sits at the intersection of creativity and data — I write with heart, and optimize with purpose.
+      </p>
+      <p class="about-text">
+        I've partnered with startups, global brands, and independent creators to build content that doesn't just fill space — it drives real results. Whether it's a thought leadership piece, a product launch campaign, or an SEO content strategy, I bring the same depth of research and care to every brief.
+      </p>
+      <div class="divider"></div>
+      <p class="section-label" style="margin-bottom: 1rem;">Specializations</p>
+      <ul class="expertise-list">
+        <li>Long-Form Blog & Article Writing (1,000–5,000+ words)</li>
+        <li>SEO Content Strategy & Keyword Mapping</li>
+        <li>Brand Voice Development & Style Guides</li>
+        <li>Email Marketing Campaigns & Newsletters</li>
+        <li>Website Copy & Landing Page Conversion</li>
+        <li>Social Media Content & Caption Writing</li>
+        <li>Ghostwriting for Executives & Thought Leaders</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Offer</div>
+  <h2 class="section-title">Services tailored<br><em>to your goals</em></h2>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Blog & Article Writing</div>
+      <p class="service-desc">In-depth, thoroughly researched articles optimized for search and built for engagement. Topics spanning tech, business, lifestyle, health, finance, and more.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">SEO Content Strategy</div>
+      <p class="service-desc">Keyword research, content audits, topic clusters, and editorial calendars that systematically grow your organic traffic month over month.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Website Copywriting</div>
+      <p class="service-desc">Compelling homepage, about, and landing page copy that communicates your value clearly and guides visitors toward taking action.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Email Campaigns</div>
+      <p class="service-desc">Welcome sequences, newsletters, drip campaigns, and promotional emails that nurture leads, retain customers, and drive conversions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Social Media Content</div>
+      <p class="service-desc">Platform-native copy for Instagram, LinkedIn, Twitter/X, and Facebook — scroll-stopping captions, threads, and content calendars aligned to your brand.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Ghostwriting</div>
+      <p class="service-desc">Thought leadership articles, LinkedIn posts, and books written fully in your voice. Your ideas, my words — your name on the byline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="section-label">Selected Work</div>
+  <div class="portfolio-header-row">
+    <h2 class="section-title">Stories that<br><em>made an impact</em></h2>
+    <a href="https://drive.google.com/drive/folders/1n1WXILzJFeFm_npDCB3Z2lDYiHS7cRJ7?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-drive">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 19.5h20L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M2 19.5h20M7.5 11.5l9 0" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      View Recent Work on Drive
+    </a>
+  </div>
+  <div class="works-grid fade-up">
+
+    <!-- Featured piece -->
+    <div class="work-item featured">
+      <div>
+        <span class="work-tag">Featured · SEO Article</span>
+        <h3 class="work-title">The Future of Remote Work:<br>What 2024 Data Tells Us</h3>
+        <p class="work-desc">A 4,500-word research-backed feature for a leading HR platform, drawing on 12+ studies and industry reports. Ranked on page 1 within 6 weeks of publishing.</p>
+        <div class="work-meta">HR & Workforce Platform — 2024</div>
+      </div>
+      <div class="work-impact">
+        <div class="impact-num">340%</div>
+        <div class="impact-label">Organic traffic increase</div>
+        <div style="margin-top: 1.5rem;">
+          <div class="impact-num" style="font-size:2.2rem;">#1</div>
+          <div class="impact-label">Google ranking</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <span class="work-tag">Email Campaign</span>
+      <h3 class="work-title">SaaS Onboarding Email Sequence</h3>
+      <p class="work-desc">6-email drip sequence for a B2B SaaS tool, written to reduce churn and boost feature adoption in the first 30 days.</p>
+      <div class="work-meta">Tech Startup · 58% open rate achieved</div>
+    </div>
+
+    <div class="work-item">
+      <span class="work-tag">Brand Copy</span>
+      <h3 class="work-title">E-Commerce Rebranding Campaign</h3>
+      <p class="work-desc">Full website copy overhaul for a fashion e-commerce brand — homepage, collection pages, about page, and product descriptions with a refreshed voice.</p>
+      <div class="work-meta">Fashion Retail · 2023</div>
+    </div>
+
+    <div class="work-item">
+      <span class="work-tag">Thought Leadership</span>
+      <h3 class="work-title">LinkedIn Ghostwriting — Tech CEO</h3>
+      <p class="work-desc">6-month content partnership writing weekly LinkedIn articles for a Series B fintech CEO, growing their following by 18,000 and driving 4 inbound partnerships.</p>
+      <div class="work-meta">Fintech · Ongoing</div>
+    </div>
+
+    <div class="work-item">
+      <span class="work-tag">Newsletter</span>
+      <h3 class="work-title">Weekly Wellness Newsletter</h3>
+      <p class="work-desc">Founding writer for a health & wellness newsletter growing from 0 to 22,000 subscribers in under a year, with an average open rate of 48%.</p>
+      <div class="work-meta">Health & Wellness · 2022–Present</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills & Tools</div>
+  <h2 class="section-title">Equipped to<br><em>deliver excellence</em></h2>
+  <div class="skills-layout fade-up">
+    <div>
+      <div class="skill-track">
+        <div class="skill-header"><span class="skill-name">SEO & Keyword Research</span><span class="skill-pct">Expert</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-track">
+        <div class="skill-header"><span class="skill-name">Long-Form Content Writing</span><span class="skill-pct">Expert</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:98%"></div></div>
+      </div>
+      <div class="skill-track">
+        <div class="skill-header"><span class="skill-name">Copywriting & Conversion</span><span class="skill-pct">Advanced</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-track">
+        <div class="skill-header"><span class="skill-name">Content Strategy</span><span class="skill-pct">Advanced</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-track">
+        <div class="skill-header"><span class="skill-name">Email Marketing</span><span class="skill-pct">Advanced</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-track">
+        <div class="skill-header"><span class="skill-name">Social Media Copywriting</span><span class="skill-pct">Proficient</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="form-label" style="margin-bottom: 1.2rem;">Tools I Work With</p>
+      <div class="tools-grid">
+        <div class="tool-pill">Ahrefs</div>
+        <div class="tool-pill">SEMrush</div>
+        <div class="tool-pill">Surfer SEO</div>
+        <div class="tool-pill">Clearscope</div>
+        <div class="tool-pill">Grammarly</div>
+        <div class="tool-pill">Hemingway</div>
+        <div class="tool-pill">Notion</div>
+        <div class="tool-pill">WordPress</div>
+        <div class="tool-pill">Mailchimp</div>
+        <div class="tool-pill">HubSpot</div>
+        <div class="tool-pill">Google Analytics</div>
+        <div class="tool-pill">Trello</div>
+        <div class="tool-pill">Canva</div>
+        <div class="tool-pill">ChatGPT</div>
+        <div class="tool-pill">Slack</div>
+      </div>
+      <div class="divider"></div>
+      <p class="form-label" style="margin-bottom: 1rem;">Industries Covered</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <span style="font-size:0.78rem;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--charcoal);">Technology & SaaS</span>
+        <span style="font-size:0.78rem;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--charcoal);">Health & Wellness</span>
+        <span style="font-size:0.78rem;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--charcoal);">Finance & Fintech</span>
+        <span style="font-size:0.78rem;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--charcoal);">E-commerce & Retail</span>
+        <span style="font-size:0.78rem;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--charcoal);">Education & EdTech</span>
+        <span style="font-size:0.78rem;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--charcoal);">Travel & Lifestyle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Client Words</div>
+  <h2 class="section-title">What clients<br><em>say about me</em></h2>
+  <div class="testi-grid fade-up">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Faiza completely transformed our blog. Within three months, our organic traffic doubled and our bounce rate dropped by 30%. She doesn't just write — she thinks strategically about every piece.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div>
+          <div class="testi-name">Sara Rahman</div>
+          <div class="testi-role">Head of Marketing, TechNova</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">I've worked with a lot of writers, but Faiza is in a different league. She nailed our brand voice from the very first draft. Our newsletter open rates went from 22% to 51% in two months.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AM</div>
+        <div>
+          <div class="testi-name">Adam Mitchell</div>
+          <div class="testi-role">Founder, GrowthSpark</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Faiza ghostwrote my LinkedIn content for 6 months. My thought leadership pieces started conversations I never expected. She captures my voice better than I do. Absolutely invaluable.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">NJ</div>
+        <div>
+          <div class="testi-name">Nadia Jameel</div>
+          <div class="testi-role">CEO, FinPath Solutions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Work Together</div>
+  <h2 class="section-title">Start a<br><em>conversation</em></h2>
+  <div class="contact-layout fade-up">
+    <div class="contact-info">
+      <p class="contact-tagline">"Every great project starts with a brief. Tell me about yours — I'd love to help you tell your story."</p>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">faiza45353@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Lahore, Pakistan · Available Worldwide</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-label">Recent Work</div>
+          <div class="contact-value"><a href="https://drive.google.com/drive/folders/1n1WXILzJFeFm_npDCB3Z2lDYiHS7cRJ7?usp=sharing" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(184,147,58,0.35);">View on Google Drive →</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-label">Response Time</div>
+          <div class="contact-value">Within 24 hours</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <div class="contact-label">Availability</div>
+          <div class="contact-value">Open to new projects — Q2 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" type="text" placeholder="Jane Smith" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="jane@company.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Type</label>
+        <input class="form-input" type="text" placeholder="e.g. Blog writing, SEO strategy..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell me about your project</label>
+        <textarea class="form-textarea" placeholder="Share a bit about what you're working on and what you need..."></textarea>
+      </div>
+      <button class="btn-send">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Faiza Nadeem</div>
+  <div class="footer-copy">© 2025 · All rights reserved</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#portfolio">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
